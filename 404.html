@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page unavailable · Victorian Tennis Directory</title>
+</head>
+<body>
+  <h1>Page unavailable</h1>
+  <p><a href="https://affluendo1.github.io/victorian-tennis-directory/">Open Victorian Tennis Directory</a></p>
+  <script>
+    (() => {
+      const canonical = 'https://affluendo1.github.io/victorian-tennis-directory/';
+      const legacy = location.pathname.match(/^\/brta-power-ratings(?:\/|$)/i);
+      if (!legacy) return;
+      const path = location.pathname.slice(legacy[0].length);
+      const destination = new URL(canonical);
+      const link = document.querySelector('a');
+      const pastRelease = path.match(/^extras\/past-software\/([a-z]+[0-9]+)(?:\/((?:current|history)\/[a-z0-9][a-z0-9_/-]*))?\/?$/i);
+      const sectionRoute = /^(current|history)\/[a-z0-9][a-z0-9_/-]*$/i.test(path);
+
+      link.href = destination.href;
+      destination.search = location.search;
+      destination.hash = location.hash;
+      if (pastRelease) {
+        destination.pathname += 'extras/past-software/';
+        destination.searchParams.set('release', pastRelease[1]);
+        if (pastRelease[2]) destination.searchParams.set('route', pastRelease[2]);
+      } else if (sectionRoute) {
+        destination.searchParams.set('brta-route', path);
+      } else {
+        destination.pathname += path;
+      }
+
+      link.href = destination.href;
+      location.replace(destination.href);
+    })();
+    </script>
+</body>
+</html>
